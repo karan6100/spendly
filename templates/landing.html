@@ -17,7 +17,8 @@
         </p>
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
-            <a href="#features" class="btn-primary">See how it works</a>
+            <button type="button" class="btn-primary" id="video-modal-open"
+                    data-video-url="https://www.youtube-nocookie.com/embed/M7lc1UVf-VE?autoplay=1&rel=0">See how it works</button>
         </div>
     </div>
     <div class="hero-visual">
@@ -90,4 +91,46 @@
     </div>
 </section>
 
+<dialog class="video-modal" id="video-modal" aria-label="How Spendly works">
+    <div class="video-modal-inner">
+        <button type="button" class="video-modal-close" id="video-modal-close" aria-label="Close video">&times;</button>
+        <div class="video-modal-frame">
+            <iframe id="video-modal-iframe" title="How Spendly works"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+</dialog>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        var openBtn = document.getElementById('video-modal-open');
+        var closeBtn = document.getElementById('video-modal-close');
+        var modal = document.getElementById('video-modal');
+        var iframe = document.getElementById('video-modal-iframe');
+
+        // Load the video only when the modal opens.
+        openBtn.addEventListener('click', function () {
+            iframe.src = openBtn.dataset.videoUrl;
+            modal.showModal();
+        });
+
+        closeBtn.addEventListener('click', function () {
+            modal.close();
+        });
+
+        // Clicking the dimmed backdrop (the dialog itself, not its content) closes it.
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) modal.close();
+        });
+
+        // Fires for every close path (button, backdrop, Escape): unload the video so it stops playing.
+        modal.addEventListener('close', function () {
+            iframe.src = 'about:blank';
+        });
+    })();
+</script>
 {% endblock %}

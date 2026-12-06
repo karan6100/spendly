@@ -644,3 +644,52 @@ a { color: inherit; text-decoration: none; }
     }
     .legal h1 { font-size: 2rem; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Video modal                                                         */
+/* ------------------------------------------------------------------ */
+
+.video-modal {
+    border: none;
+    padding: 0;
+    background: transparent;
+    width: min(900px, 92vw);
+    max-width: none;
+    overflow: visible;
+    margin: auto;
+}
+
+.video-modal::backdrop { background: rgba(15, 15, 15, 0.75); }
+
+.video-modal-inner { position: relative; }
+
+.video-modal-frame {
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.video-modal-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-modal-close {
+    position: absolute;
+    top: -2.75rem;
+    right: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.video-modal-close:hover { background: var(--paper-warm); }
